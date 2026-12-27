@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dady Coaching</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dady Coaching">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icone-512.png">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font:16px -apple-system,system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}
+iframe.ok{opacity:1}
+#attente{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+#attente img{width:220px;height:220px}
+</style>
+</head>
+<body>
+<div id="attente"><img src="icone-512.png" alt="Dady Coaching"><div id="texte">Chargement…</div></div>
+<script>
+// Le code secret est après le # : il n'est jamais envoyé à l'hébergeur de cette page.
+var APPLI = 'https://script.google.com/macros/s/AKfycbzdyFPdL_0ioloymsQcu30TpVlAYtTPreABobAERq-enTw43I-OwNFVWh_XIxV6aUUE6w/exec';
+var code = location.hash.slice(1), ok = /^[A-Za-z0-9]{32,64}$/;
+try { if (ok.test(code)) localStorage.setItem('code', code); else code = localStorage.getItem('code') || ''; } catch (e) {}
+if (ok.test(code)) {
+  var f = document.createElement('iframe');
+  f.title = 'Dady Coaching'; f.onload = function () { f.className = 'ok'; };
+  f.src = APPLI + '?client=' + code; document.body.appendChild(f);
+} else document.getElementById('texte').textContent = "Ce lien n'est pas complet. Demande à Dady de te renvoyer ton lien personnel.";
+window.addEventListener('hashchange', function () { location.reload(); });
+</script>
+</body>
+</html>
